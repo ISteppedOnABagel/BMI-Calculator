@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+</head>
+<body>
+	<h2>Calculate your BioMass Index: By C. Garcia</h2>
+    <h4>WEIGHT</h4>
+	<input type="number" id="Weight" placeholder="Enter your weight">
+    <p>lbs</p>
+
+    <h4>HEIGHT</h4>
+	<input type="number" id="Height" placeholder="Enter your height">
+    <p>inches</p>
+
+    
+	<button onclick="calculateBMI()">Calculate BMI</button>
+	<p>Result:<span id="result"></span></p>
+    <p>This means that: <span id="meaning"></span></p>
+
+	<script>
+		function calculateBMI() {
+			// Get the values from the input field
+			let w = parseFloat(document.getElementById('Weight').value);
+			let h = parseFloat(document.getElementById('Height').value);
+			
+
+        //Calculate
+
+        let BMI = (w*703)/(h*h);
+
+        let meaning;
+        if (BMI < 18.5) {
+            meaning = "You are Underweight";
+        } 
+        else if (BMI <25) {
+           meaning = "You are a Normal weight";}
+        else if (BMI <30) {
+            meaning = "You are Overweight";}
+        else {
+           meaning = "You are Obese";}
+
+        // Display the result
+	    document.getElementById('result').textContent = BMI;
+        document.getElementById('meaning').textContent = meaning;
+        }
+
+	</script>
+
+    
+</body>
+</html>
